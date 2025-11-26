@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IBA EcoSmart — Energy Calculator</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>IBA EcoSmart</h1>
+    <p class="subtitle">Interactive Energy Consumption Calculator — English</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1. Add Devices</h2>
+      <p>Select a device, choose a model (wattage fills automatically), enter quantity and hours/day.</p>
+
+      <div id="device-form">
+        <select id="device-category"></select>
+        <select id="device-model"></select>
+        <input type="number" id="device-qty" min="1" value="1" />
+        <input type="number" id="device-hours" min="0" value="1" step="0.5" />
+        <button id="add-device">Add</button>
+      </div>
+
+      <table id="devices-table">
+        <thead><tr><th>Device</th><th>Model</th><th>Watt (W)</th><th>Qty</th><th>Hours/Day</th><th>Monthly kWh</th><th>Action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>2. Savings Options (select to apply)</h2>
+      <div id="savings-options"></div>
+    </section>
+
+    <section class="panel results">
+      <h2>Results</h2>
+      <div class="result-row"><strong>Total monthly consumption:</strong> <span id="total-kwh">0</span> kWh</div>
+      <div class="result-row"><strong>Estimated monthly bill (progressive tariffs):</strong> <span id="total-cost">0.00</span> JOD</div>
+      <div class="result-row"><strong>After savings cost:</strong> <span id="cost-after">0.00</span> JOD</div>
+      <div class="result-row"><strong>Monthly saving:</strong> <span id="saving-amount">0.00</span> JOD (<span id="saving-percent">0</span>%)</div>
+      <div class="controls">
+        <button id="export-csv">Export CSV</button>
+        <a id="download-excel" href="IBA_EcoSmart_Automated.xlsx" download>Download Excel Backup</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How the tariff is applied</h2>
+      <p>Jordan household progressive tariff:</p>
+      <ul>
+        <li>0–300 kWh: 0.050 JOD/kWh</li>
+        <li>301–600 kWh: 0.100 JOD/kWh</li>
+        <li>Above 600 kWh: 0.200 JOD/kWh</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>IBA EcoSmart — Demo Web App (works offline). Built for booth use.</small>
+  </footer>
+
+<script src="app.js"></script>
+</body>
+</html>
